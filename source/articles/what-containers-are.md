@@ -14,7 +14,7 @@ The kernel is the core part of an operating system. It talks directly to the har
 The kernel matters for understanding containers, because a container does not have its own kernel. It shares the kernel of the machine it runs on, and that is the main reason containers are small and fast.
 
 ## container {#container}
-A container is a lightweight, isolated box that holds an application with everything it needs to work: its libraries, its settings and its files. Inside the box, the application sees its own private world: its own file system, its own address for reaching others and its own list of processes. To the host, it is an ordinary process running on its own kernel. Two Linux features make this possible: namespaces, which limit what a process can see, and control groups, which limit what it can use.
+A container is a lightweight, isolated box that holds an application with everything it needs to work: its libraries, its settings and its files. Inside the box, the application sees its own private world: its own file system, its own address for reaching others and its own list of processes. To the host, it is an ordinary process running on the host's own kernel. Two Linux features make this possible: namespaces, which limit what a process can see, and control groups, which limit what it can use.
 
 Because the box carries its dependencies, the application runs the same on a laptop, a test server and a production machine. Containers start in a fraction of a second and take little memory, so one machine can host dozens or hundreds of them.
 
