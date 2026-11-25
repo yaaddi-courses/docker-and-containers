@@ -4,7 +4,7 @@
   "description": "From what a container actually is through Dockerfiles, networking, Compose, and cleanup — the day-to-day Docker skills that get real work done.",
   "image": "cover.png",
   "file": "docker-and-containers.zip",
-  "version": "1.1.6",
+  "version": "1.1.7",
   "tags": [
     "docker",
     "devops",
@@ -56,6 +56,11 @@
       "version": "1.1.6",
       "date": "2026-11-14",
       "notes": "Haiku review fixes: corrected factual errors and cards that did not match what their lesson teaches."
+    },
+    {
+      "version": "1.1.7",
+      "date": "2026-11-24",
+      "notes": "Fixed broken reference links in the glossary."
     }
   ],
   "toc": [
