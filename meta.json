@@ -109,5 +109,6 @@
     "Cleaning Up Unused Docker Resources",
     "Why You'd Eventually Need an Orchestrator",
     "Recap: Key Terms"
-  ]
+  ],
+  "yaaddiFile": "docker-and-containers.yaaddi"
 }
