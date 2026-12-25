@@ -1,6 +1,6 @@
 # What a container is, and how it compares with a virtual machine
 
-**Covers:** container, kernel, VM, OS
+**Covers:** container, kernel, VM, OS, host, dependency, hosts, dependencies, library, runtime, process, namespace, hypervisor, containers, VMs, libraries, runtimes, processes, namespaces
 
 ## Packaging software so it runs anywhere {#overview}
 Anyone who has installed software knows the problem: it works on one computer and fails on another, because of a different version of a library, a missing tool or a different setting. Containers solve this by packaging an application together with everything it needs, then running it in an isolated space. To see why that is useful, and why it is lighter than the older approach of virtual machines, you need a few basic ideas about how a computer is organized. Let's begin with the lowest level.
@@ -25,6 +25,27 @@ Because the box carries its dependencies, the application runs the same on a lap
 A VM, or virtual machine, is a simulated computer, complete with its own full operating system, running on top of the real one. A program called a hypervisor divides the real hardware among several VMs. Each VM thinks it is a whole separate computer.
 
 VMs give very strong isolation, because each has its own kernel. The cost is weight. Each VM includes a complete operating system, often several gigabytes, and takes tens of seconds or minutes to start.
+
+## Host {#host}
+Your laptop or a server is the host, and each container runs on it in isolation. When a command maps a port or a folder, one side refers to the host and the other to the container.
+
+## Dependency {#dependency}
+A web app might depend on a particular version of Python and several packages. Putting those inside the image means the host does not need them installed.
+
+## library {#library}
+A library is ready-made code that your program uses. It is a common kind of dependency.
+
+## runtime {#runtime}
+A runtime is the software needed to run your program, such as the Python or Node.js interpreter. The phrase "at runtime" means while the program is running.
+
+## process {#process}
+A process is a program that is running. A container is, underneath, one or more processes with a restricted view of the system.
+
+## namespace {#namespace}
+A namespace is a Linux feature that limits what a process can see. Docker gives each container its own namespaces for processes, networking and files.
+
+## hypervisor {#hypervisor}
+A hypervisor is the software that creates virtual machines and shares the real hardware among them.
 
 ## A worked example {#example}
 Let's compare running three copies of a small web application on one server.

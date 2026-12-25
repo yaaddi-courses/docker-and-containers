@@ -1,6 +1,6 @@
 # Limiting resources and restarting automatically
 
-**Covers:** --memory, --cpus, --restart, restart policy, CPU, RAM
+**Covers:** --memory, --cpus, --restart, restart policy, CPU, RAM, CPUs
 
 ## Good neighbours and self-healing {#overview}
 A container, left alone, may use as much of the machine as it wants, so one runaway program can slow down or crash everything else. And when a container crashes at three in the morning, nobody wants to log in to start it again. Two groups of settings deal with this: limits that keep each container within its share, and rules that bring it back up when it stops. Let's start with the two resources that a limit can control.

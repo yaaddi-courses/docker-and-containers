@@ -1,6 +1,6 @@
 # Docker Compose: a whole application in one file
 
-**Covers:** Docker Compose, Docker-Compose, docker-compose.yml, services, YAML, -f
+**Covers:** Docker Compose, Docker-Compose, docker-compose.yml, services, YAML, -f, compose.yaml, health check, depends_on, Compose
 
 ## From a dozen commands to one {#overview}
 A real application is rarely one container. It might be a web app, a database and a cache, and each needs its own `docker run` command with ports, variables, volumes and a network. Typing and remembering all of that is error-prone. Docker Compose lets you describe the entire application in one file and start it with a single command. First, a word about the file format.
@@ -16,10 +16,10 @@ Docker Compose is a tool for defining and running several related containers tog
 The command `docker compose up -d` starts everything in the background, `docker compose down` stops and removes it, and `docker compose logs` shows the output of all of the services.
 
 ## Docker-Compose {#docker-compose-hyphen}
-With a hyphen, `docker-compose` is the name of the older, separate version of the tool, a standalone program. The newer one is built into Docker and is called as `docker compose`, with a space. The file format is the same, and many guides online still use the hyphenated command. If one is missing, try the other.
+With a hyphen, `docker-compose` is the legacy V1 version of the tool, a standalone program that reached end of life in June 2023 and is no longer included in modern Docker installs. The current tool is built into Docker and is called `docker compose`, with a space. The file format is the same, and many older guides online still show the hyphenated command. Whenever you follow an older guide, replace `docker-compose` with `docker compose`.
 
 ## docker-compose.yml {#docker-compose-yml}
-`docker-compose.yml` is the YAML file where you describe a Compose setup. Newer versions also accept the shorter name `compose.yaml`. Under a top-level key named `services`, you list each container, with its image, ports, environment variables and other settings. Other top-level keys such as `volumes` and `networks` define shared storage and networks.
+`docker-compose.yml` is the classic name for the YAML file where you describe a Compose setup, and `compose.yaml` is now the modern preferred filename (both are supported). Under a top-level key named `services`, you list each container, with its image, ports, environment variables and other settings. Other top-level keys such as `volumes` and `networks` define shared storage and networks.
 
 Keep the file in the project's repository, so anyone who clones it can start the full application with one command.
 
@@ -27,7 +27,13 @@ Keep the file in the project's repository, so anyone who clones it can start the
 `services` is the top-level section of the Compose file where you list each container that you want Compose to manage. Each entry has a name, such as `web` or `db`, which also becomes its network name, so one service can reach another by that name. Each service has its own image or build instructions, ports, variables and so on.
 
 ## -f {#f}
-`-f` names a file to use. With Compose it picks a different Compose file: `docker compose -f compose.prod.yml up -d`. You can give it several times, and later files override earlier ones, which lets you keep a base file and a small file for each environment. With `docker build`, `-f` names a Dockerfile that has a different name.
+`-f` names a file to use. With Compose it picks a different Compose file: `docker compose -f compose.prod.yml up -d`. You can give it several times, and later files override earlier ones, which lets you keep a base file and a small file for each environment. With `docker build`, `-f` names a Dockerfile that has a different name. With `docker rm`, `-f` means force instead.
+
+## health check {#health-check}
+A health check is a command that Docker runs repeatedly to see whether the application inside really works, not only that it started.
+
+## depends_on {#depends-on}
+`depends_on` sets the start order of services. By default it does not wait until the other one is ready.
 
 ## A worked example {#example}
 Here is a web application with a database in one file:
@@ -61,6 +67,8 @@ Let's read it.
 4. The `db` service stores its data on the volume `dbdata`, which is declared at the bottom.
 5. Compose automatically creates a network, so `web` and `db` can reach each other by name.
 
+Note: `postgres:16` stores its data at `/var/lib/postgresql/data`, while PostgreSQL 18+ mounts `/var/lib/postgresql` instead.
+
 Start everything with `docker compose up -d`, check the state with `docker compose ps`, and stop and remove it with `docker compose down`. Add `--volumes` to `down` only if you also want to delete the data.
 
 To run a variant, create `compose.dev.yml` with only the differences, such as an extra published port, and start it with `docker compose -f compose.yml -f compose.dev.yml up -d`.
@@ -73,5 +81,5 @@ A common slip is to use tabs in the YAML file, or a wrong indent, which produces
 ## Key points {#key-points}
 - Compose describes a multi-container application in one YAML file and starts it with one command.
 - The `services` section lists the containers. They reach each other by service name.
-- `docker compose` (with a space) is the current tool. `docker-compose` is the older one.
+- `docker compose` (with a space) is the current tool; the legacy `docker-compose` V1 command reached end of life in June 2023.
 - `-f` selects a file, and several files can be combined for different environments.

@@ -1,6 +1,6 @@
 # How Docker fits together: daemon, CLI, API and registries
 
-**Covers:** Docker daemon, CLI, API, registry, Docker Hub, private registry, docker pull, docker push
+**Covers:** Docker daemon, CLI, API, registry, Docker Hub, private registry, docker pull, docker push, dockerd, redis, Docker Desktop, daemon, registries, private registries, daemons
 
 ## Two programs and a library of images {#overview}
 When you type a Docker command, very little of the work happens in the program you are typing into. Docker is made of a client, a background program that does the real work, and a place where images are stored and shared. If you know the parts, you can understand error messages such as "cannot connect to the Docker daemon", and you can see how images travel from one machine to another. Let's meet the parts in the order a command meets them.
@@ -17,7 +17,7 @@ The Docker daemon is the background program that actually creates, runs and stop
 If the daemon is not running, every command fails with a connection error. On Windows and macOS, Docker Desktop starts a small Linux machine in which the daemon runs. So starting the Docker Desktop application is the first fix for that error.
 
 ## registry {#registry}
-A registry is a server that stores container images, so you can upload (push) or download (pull) them instead of rebuilding from scratch every time. An image is stored under a name and a tag, such as `nginx:1.27`. Registries are how a build on your laptop reaches a server in the cloud: you push it once and the server pulls it.
+A registry is a server that stores container images, so you can upload (push) or download (pull) them instead of rebuilding from scratch every time. An image is stored under a name and a tag, such as `nginx:1.30`. Registries are how a build on your laptop reaches a server in the cloud: you push it once and the server pulls it.
 
 ## Docker Hub {#docker-hub}
 Docker Hub is Docker's default public registry, an online library of ready-made images. When you run `docker pull nginx` without naming a registry, Docker looks in Docker Hub. It holds official images maintained by trusted publishers, such as nginx, redis and postgres, and millions of community images. Prefer official images or those from known publishers, because anybody can upload to the public library.
@@ -30,6 +30,18 @@ A private registry restricts who may see or download its images, unlike Docker H
 
 ## docker push {#docker-push}
 `docker push` uploads a local image to a registry so that others, or other machines, can pull it. The image's name must include where it is going, for example `registry.example.com/team/shop:1.4`. If you try to push `shop:1.4` with no registry in the name, Docker assumes Docker Hub and refuses without the right account name.
+
+## daemon {#daemon}
+A daemon is a program that runs in the background and waits for requests. When people say "the daemon" about Docker, they mean the Docker daemon.
+
+## dockerd {#dockerd}
+`dockerd` is the program name of the Docker daemon. You see it in process lists and service logs.
+
+## redis {#redis}
+redis is a fast data store that keeps data in memory, often used as a cache. It has an official image on Docker Hub.
+
+## Docker Desktop {#docker-desktop}
+Docker Desktop is the application that installs Docker on a personal computer and runs the daemon for you.
 
 ## A worked example {#example}
 Let's move an image from a laptop to a server:

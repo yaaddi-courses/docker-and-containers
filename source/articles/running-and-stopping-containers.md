@@ -1,6 +1,6 @@
 # Running, stopping and removing containers
 
-**Covers:** docker run, docker stop, docker rm
+**Covers:** docker run, docker stop, docker rm, nginx, SIGTERM, SIGKILL
 
 ## The life of a container {#overview}
 A container goes through a predictable life. It is created from an image, it runs, it stops, and eventually it is deleted. Three commands move it along this path. If you know exactly what each one does, and what it leaves behind, you avoid the most common beginner surprises, such as a stopped container that still uses disk space.
@@ -31,6 +31,15 @@ Put together, the states are:
 | Removed | `docker rm` | Nothing |
 
 `docker ps` lists running containers, and `docker ps -a` lists all of them, including the exited ones.
+
+## nginx {#nginx}
+nginx is a popular, small web server. Its official image is handy for practice because it starts and listens on port 80 with no setup.
+
+## SIGTERM {#sigterm}
+SIGTERM is a signal that asks a process to exit, giving it time to save its work. `docker stop` sends it first.
+
+## SIGKILL {#sigkill}
+SIGKILL ends a process at once, with no chance to clean up.
 
 ## A worked example {#example}
 Let's follow a short session:

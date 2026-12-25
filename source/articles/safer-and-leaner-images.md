@@ -1,6 +1,6 @@
 # Safer images: a small attack surface and a non-root user
 
-**Covers:** attack surface, non-root user
+**Covers:** attack surface, non-root user, secret, root, secrets, distroless, USER, non-root users
 
 ## Assume that something will go wrong {#overview}
 No application is free of bugs, and some bugs are security holes. Good security does not depend on never having a bug. It limits the damage when one is found. For containers, two practices do most of the work. Ship less, so there is less to attack. And run with fewer rights, so a break-in can do less.
@@ -23,6 +23,18 @@ The fix is to create a limited user in the Dockerfile and switch to it with the 
 
 ## non-root users {#non-root-users}
 In the plural, these are accounts without administrator rights, used inside containers so that a compromise can do less harm. Some platforms enforce the rule and can refuse to start a container that wants to run as root. If you prepare your images to run as a non-root user from the start, you avoid surprises later.
+
+## Secret {#secret}
+Do not write secrets into a Dockerfile or copy them into an image. Supply them when the container runs, or use build secrets for values needed only during a build.
+
+## Root {#root}
+A process running as root inside a container can change anything in that container, and a flaw that lets it escape is more dangerous. The USER instruction switches to a less powerful account.
+
+## distroless {#distroless}
+A distroless image holds little more than the runtime your application needs. It has no shell, which leaves less for an attacker to use.
+
+## USER {#user}
+`USER appuser` makes later steps, and the running container, use that account instead of root.
 
 ## A worked example {#example}
 Here is a Dockerfile that applies both ideas to a Python service:

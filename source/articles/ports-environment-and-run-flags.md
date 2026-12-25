@@ -1,6 +1,6 @@
 # Run flags: ports, environment variables and background mode
 
-**Covers:** -p, --publish, -d, -e, -t
+**Covers:** -p, --publish, -d, -e, -t, port, port mapping, environment variable, ports, environment variables, flag, detached, --name, --rm, --env-file, --env, -i, flags
 
 ## Changing how a container runs {#overview}
 A plain `docker run` starts a container with default behavior, which is rarely what you want. It ties up your terminal, and nothing outside can reach the application. A few short flags change that. Each flag is a small setting you add after `docker run`, and a handful of them cover most daily use. Let's go through them.
@@ -20,7 +20,37 @@ Nothing is published by default. You can choose any free host port, and the cont
 `-e` sets an environment variable inside the container, for example `-e MODE=production`. Environment variables let you configure a container without changing its image, so the same image can run in test and production with different values. For several variables, repeat the flag or use `--env-file` with a file. Do not put real secrets in a command that you will keep in your shell history or scripts.
 
 ## -t {#t}
-`-t` allocates a terminal for the container, so interactive programs behave properly, with colours and line editing. You nearly always use it together with `-i`, which keeps the input open, as `-it`. For example, `docker run -it ubuntu bash` gives you an interactive shell in a new container.
+`-t` allocates a terminal for the container, so interactive programs behave properly, with colours and line editing. You nearly always use it together with `-i`, which keeps the input open, as `-it`. For example, `docker run -it ubuntu bash` gives you an interactive shell in a new container. `docker build` also has a `-t` flag, but there it means something else: it names (tags) the image.
+
+## Port {#port}
+A web server often listens on port 80 inside its container. Several containers can each use port 80, because each has its own network space, but on the host every published port can be taken only once per address and protocol.
+
+## Port mapping {#port-mapping}
+In -p 8080:80 the left number is on the host and the right one is in the container. A visitor to port 8080 on the host reaches the program listening on port 80 inside.
+
+## Environment variable {#environment-variable}
+You can pass one with -e when you start a container, so the same image can run in testing and in production with different settings. They can be read with docker inspect, so they are not a safe place for important secrets.
+
+## flag {#flag}
+A flag is an option that you add to a command, such as `-d` or `--name`. It changes how the command behaves.
+
+## detached {#detached}
+A detached container runs in the background. `-d` starts it that way, and `docker logs` shows its output.
+
+## --name {#name}
+`--name web` gives the container a name, so later commands can say `web` instead of an ID.
+
+## --rm {#rm}
+`--rm` removes the container as soon as it stops, which is handy for one-off commands.
+
+## --env-file {#env-file}
+`--env-file app.env` reads many variables from a file, one `NAME=value` per line.
+
+## --env {#env}
+`--env` is the long form of `-e`.
+
+## -i {#i}
+`-i` keeps the input open, so what you type reaches the program in the container.
 
 ## A worked example {#example}
 Let's start a web server, configure it and reach it from a browser:

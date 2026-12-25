@@ -1,6 +1,6 @@
 # Images, layers, base images and tags
 
-**Covers:** image, layer, base image, tag, latest tag, IDs
+**Covers:** image, layer, base image, tag, latest tag, IDs, digest, Alpine, images, layers, tags, base images, digests
 
 ## The blueprint behind every container {#overview}
 A container is something that runs. An image is what it runs from. If you mix the two up, many other things in Docker will not make sense. In this article we look at what is inside an image, why builds are usually fast, how to pick a starting point, and how names and version labels work, including one label that surprises almost everyone.
@@ -39,6 +39,12 @@ Using `latest` in production is risky, because the same command can produce diff
 
 ## IDs {#ids}
 IDs are the unique identifiers that Docker gives to things such as images and containers. An ID is a long string of letters and digits, usually shown shortened to the first 12 characters, like `3f9a1c7b2d4e`. You can use a unique start of an ID in commands, for example `docker stop 3f9a`.
+
+## digest {#digest}
+A digest is a fingerprint of an image, such as `sha256:` followed by 64 characters. A tag can move, but a digest cannot: `docker pull nginx@sha256:...` always fetches the same content.
+
+## Alpine {#alpine}
+Alpine is a very small Linux distribution. Images built on it are small, though some software needs extra work to run there.
 
 ## A worked example {#example}
 Suppose a Dockerfile has these steps, each adding a layer:

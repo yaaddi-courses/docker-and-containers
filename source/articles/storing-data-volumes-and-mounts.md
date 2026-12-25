@@ -1,6 +1,6 @@
 # Keeping data: volumes and bind mounts
 
-**Covers:** -v, bind mount, volume
+**Covers:** -v, bind mount, volume, mount, mounts, --mount, volumes, bind mounts
 
 ## Containers forget {#overview}
 Everything a container writes lives in a thin writable layer on top of the image, and it disappears when the container is removed. For a web server that is fine. For a database, it is a disaster. To keep data, you attach storage from outside the container. Docker offers two main ways to do it, and the same flag handles both.
@@ -21,7 +21,10 @@ Volumes are the recommended choice for application data such as databases. They 
 ## bind mount {#bind-mount}
 A bind mount links one specific folder on your host straight into a container, so the container reads and writes the real files that live on the host. You choose the exact path. Changes appear on both sides at once.
 
-This is ideal for development. If you mount your source code folder into the container, each edit in your editor is visible at once inside it, with no rebuild. There are drawbacks. The path must exist on the host and is specific to your machine, the container may write files that your user cannot easily edit, and permissions can be confusing.
+This is ideal for development. If you mount your source code folder into the container, each edit in your editor is visible at once inside it, with no rebuild. There are drawbacks. With `-v`, Docker creates a missing host folder for you (`--mount` reports an error instead). The path is specific to your machine, the container may write files that your user cannot easily edit, and permissions can be confusing.
+
+## Mount {#mount}
+A mount makes storage appear at a path inside a container, and a volume and a bind mount are two kinds of it. A bind mount hides whatever the image had at that path. A new, empty named volume is first filled with the image's files.
 
 ## A worked example {#example}
 Let's run a database with a volume, delete the container and check that the data survived:
@@ -40,6 +43,8 @@ Here is what happens.
 3. The volume `dbdata` remains. You can see it in `docker volume ls`.
 4. The second container mounts the same volume and finds the tables and rows, as if nothing had happened.
 
+Note: `postgres:16` stores its data at `/var/lib/postgresql/data`, while PostgreSQL 18+ mounts `/var/lib/postgresql` instead.
+
 Now a bind mount for development:
 
 ```bash
@@ -48,10 +53,10 @@ docker run -d -p 8080:80 -v "$(pwd)/site:/usr/share/nginx/html:ro" nginx
 
 Edit `site/index.html` on your computer and refresh the browser. The change is visible straight away, because the container is reading the same file.
 
-Let's compare the two. If you had used no `-v` for the database, the removal would have deleted 100 percent of the data. With a volume, you lose none. With the bind mount, the cost is that the example only works if `./site` exists on your machine.
+Let's compare the two. If you had used no `-v` for the database, the second container would have started empty: the `postgres` image would have put the first one's data in an unnamed (anonymous) volume that is easy to lose. With a named volume, you lose nothing. With the bind mount, the cost is that the example only works if `./site` exists on your machine.
 
 ## A common mistake {#mistake}
-A common slip is to run a database without any volume. It works until the container is replaced, and then every record is gone. Another slip is to use bind mounts for production data. They tie the container to one path on one machine. Use volumes there, and back them up.
+A common slip is to run a database without any volume. It works until the container is replaced, and then the new one starts empty. Another slip is to use bind mounts for production data. They tie the container to one path on one machine. Use volumes there, and back them up.
 
 ## Key points {#key-points}
 - Data inside a container is lost when it is removed. Mount storage to keep it.

@@ -1,6 +1,6 @@
 # Writing a Dockerfile: FROM, COPY, RUN, CMD and WORKDIR
 
-**Covers:** Dockerfile, FROM, COPY, COPYing, RUN, CMD, WORKDIR
+**Covers:** Dockerfile, FROM, COPY, COPYing, RUN, CMD, WORKDIR, EXPOSE, Dockerfiles
 
 ## A recipe for an image {#overview}
 A Dockerfile is the recipe that Docker follows to build an image. It is a plain text file with one instruction per line, and Docker runs the instructions from top to bottom. Only a handful of instructions cover most real Dockerfiles. If you learn what each one does, and when it does it, you can read almost any Dockerfile you meet.
@@ -32,6 +32,9 @@ Several RUN instructions create several layers, one each. Combine related comman
 `CMD` sets the command that a container runs automatically when it starts. RUN acts while the image is built. CMD acts when a container is launched from the finished image. An example is `CMD ["python", "app.py"]`. A Dockerfile has only one effective CMD, and anything you type after the image name in `docker run` replaces it.
 
 Prefer the list form, called exec form, as shown. It runs your program directly, so signals from `docker stop` reach it and it can shut down cleanly.
+
+## EXPOSE {#expose}
+`EXPOSE 80` notes that the application listens on port 80. It publishes nothing; you still need `-p` for that.
 
 ## A worked example {#example}
 Here is a complete Dockerfile for a small Python application:

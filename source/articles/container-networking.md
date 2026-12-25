@@ -1,6 +1,6 @@
 # How containers talk to each other: networks, IPs and DNS
 
-**Covers:** network, networking, DNS, IP
+**Covers:** network, networking, DNS, IP, localhost, --network, networks, IPs, user-defined network
 
 ## Private networks inside one machine {#overview}
 A container is isolated, but most applications need to talk to others: a web service to a database, a worker to a queue. Docker provides virtual networks for this. If you understand how addresses and names work, you can solve the most common problem in this area: "my app cannot find my database". Let's begin with addresses.
@@ -22,6 +22,9 @@ You can create as many networks as you need with `docker network create`, and li
 ## networking {#networking}
 Networking is the general topic of how containers communicate with each other, with the host and with the outside world. Three directions matter. One is container to container, over a shared network, by name. Another is the host or the outside to a container, through a published port. The third is container to the outside, and outgoing requests work by default.
 
+## Localhost {#localhost}
+A database on the host is not at localhost from inside a container on the default setup. To reach another container, use its name on a user-defined network.
+
 ## A worked example {#example}
 A web app needs a database. Let's wire them together with a user-defined network:
 
@@ -39,6 +42,8 @@ Here is what happens.
 3. When the web app connects to `db`, Docker's DNS looks the name up and returns the database container's current IP address, for example `172.18.0.2`.
 4. Only the web app has a published port (`-p 8080:8000`). The database has none, so nothing outside can reach it, but the web app can.
 5. The `ping` command inside `web` proves that the name `db` resolves.
+
+Note: if you attach a volume to `postgres:16` for database files, its mount path is `/var/lib/postgresql/data`, whereas PostgreSQL 18+ mounts `/var/lib/postgresql` instead.
 
 Now suppose the database container is recreated and gets the address `172.18.0.5`. The app needs no change, because it uses the name, and DNS now returns the new IP address. If the address had been written into the configuration, the connection would have broken.
 

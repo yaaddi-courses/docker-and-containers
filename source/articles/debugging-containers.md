@@ -1,6 +1,6 @@
 # Debugging a container: logs, a shell and inspection
 
-**Covers:** docker logs, docker exec, docker inspect, JSON, CSV
+**Covers:** docker logs, docker exec, docker inspect, JSON, CSV, shell, shells, -it, --tail, --since, --format, exit code, OOMKilled
 
 ## Looking inside something designed to be closed {#overview}
 A container is built to be isolated, and that makes problems harder to see. The application is not behaving, and you do not know why. Three commands cover most investigations, from the quickest check to the deepest. Use them in order: read what the application said, look around inside, and check how it was configured.
@@ -25,6 +25,27 @@ JSON, or JavaScript Object Notation, is a text format for structured data, writt
 
 ## CSV {#csv}
 CSV, or comma-separated values, is a plain-text table format where each line is a row and commas separate the columns. It opens directly in a spreadsheet. With a format template, Docker can print lists such as `docker ps --format '{{.ID}},{{.Names}},{{.Status}}'`, which you can save as a CSV file for a report.
+
+## Shell {#shell}
+docker exec -it with sh opens a shell inside a running container so you can look around. Very small images may have no bash, and some have no shell at all.
+
+## -it {#it}
+`-it` is `-i` and `-t` written together. It gives you an interactive terminal, for example with `docker exec -it web sh`.
+
+## --tail {#tail}
+`--tail 20` shows only the last 20 lines of the logs.
+
+## --since {#since}
+`--since 10m` shows only what was printed in the last ten minutes.
+
+## --format {#format}
+`--format` takes a template and prints only the parts you name, such as the exit code.
+
+## exit code {#exit-code}
+An exit code is the number a process leaves when it ends. 0 means success, and other numbers point to a failure.
+
+## OOMKilled {#oomkilled}
+`OOMKilled` is true when the kernel stopped the container for running out of memory.
 
 ## A worked example {#example}
 Suppose a container named `shop` keeps stopping. Let's investigate in order:
