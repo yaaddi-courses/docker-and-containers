@@ -4,7 +4,7 @@
   "description": "From what a container actually is through Dockerfiles, networking, Compose, and cleanup — the day-to-day Docker skills that get real work done.",
   "image": "cover.png",
   "file": "docker-and-containers.zip",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "tags": [
     "docker",
     "devops",
@@ -71,6 +71,11 @@
       "version": "1.2.0",
       "date": "2026-12-25",
       "notes": "Corrects several Docker and Kubernetes facts and makes quiz answers harder to guess."
+    },
+    {
+      "version": "1.2.1",
+      "date": "2026-12-25",
+      "notes": "New, clearer deck pictures and a fixed networking example."
     }
   ],
   "toc": [

@@ -32,7 +32,7 @@ A web app needs a database. Let's wire them together with a user-defined network
 docker network create appnet
 docker run -d --name db --network appnet -e POSTGRES_PASSWORD=example postgres:16
 docker run -d --name web --network appnet -p 8080:8000 -e DB_HOST=db myapp:1.0
-docker exec web ping -c 1 db
+docker exec web getent hosts db
 ```
 
 Here is what happens.
@@ -41,7 +41,7 @@ Here is what happens.
 2. The database joins it with the name `db`. The web app also joins it, and is told that the database is at the host name `db`.
 3. When the web app connects to `db`, Docker's DNS looks the name up and returns the database container's current IP address, for example `172.18.0.2`.
 4. Only the web app has a published port (`-p 8080:8000`). The database has none, so nothing outside can reach it, but the web app can.
-5. The `ping` command inside `web` proves that the name `db` resolves.
+5. The `getent` command inside `web` proves that the name `db` resolves.
 
 Note: if you attach a volume to `postgres:16` for database files, its mount path is `/var/lib/postgresql/data`, whereas PostgreSQL 18+ mounts `/var/lib/postgresql` instead.
 
